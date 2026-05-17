@@ -1,6 +1,6 @@
 # hailo_ipc
 
-Generic ZMQ IPC bridge for **Hailo NPU** inference on Linux.
+Generic ZMQ IPC bridge for **Hailo NPU** inference.
 
 One Python 3.13 process owns the Hailo `VDevice` and one or more compiled
 `.hef` models. Other processes (ROS 2 nodes on Python 3.12, demos, downstream
@@ -11,13 +11,22 @@ Built and tested on a **Raspberry Pi 5 + Hailo-10H**, Ubuntu 24.04 noble,
 HailoRT 5.1.1. Should work on any Hailo target supported by `hailo_platform`.
 
 ```
-client (any Python ≥ 3.10)            server (Python 3.13)
-─────────────────────────────         ────────────────────────────────
-HailoClient("/tmp/...sock")  ──REQ──▶ serve(socket, {"type": handler})
-                                              │
-                                       HailoModel(hef_path)
-                                              │
-                             ◀──REP──         ▼  Hailo NPU
+┌──────────────────────────────────┐           ┌──────────────────────────────────┐
+│  Client                          │           │  Server                          │
+│  any Python ≥ 3.10               │    REQ    │  Python 3.13 (hailo_platform)    │
+│                                  │ ────────▶ │                                  │
+│  HailoClient(sock).call(         │  msgpack  │  serve(sock, handlers)           │
+│      "hand_landmark",            │           │       │                          │
+│      image=frame,                │           │       ▼  dispatch on "type"      │
+│  )                               │    REP    │  handler(payload) → dict         │
+│       │                          │ ◀──────── │       │                          │
+│       ▼                          │  msgpack  │       ▼                          │
+│  reply["keypoints"]              │           │  HailoModel.infer()              │
+│  reply["confidence"]             │           │       │                          │
+│                                  │           │       ▼                          │
+└──────────────────────────────────┘           │  Hailo NPU (PCIe)                │
+                                               └──────────────────────────────────┘
+                  ipc:///tmp/hailo_ipc.sock  (Unix domain socket)
 ```
 
 ## Why two processes?
