@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+uv.lock
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Models (large binaries — fetch via models/README.md or symlinks)
+models/*.hef
+models/*.onnx
+!models/README.md
+
+# Runtime / generated
+*.log
+hailort.log
+/tmp/hailo_ipc.sock

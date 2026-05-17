@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hailo_ipc"
+version = "0.1.0"
+description = "Generic ZMQ IPC bridge for Hailo NPU inference"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    {name = "Dmitri Manajev", email = "dmitri@manajev.com"},
+]
+dependencies = [
+    "pyzmq>=25.0",
+    "msgpack>=1.0",
+    "numpy>=1.26",
+]
+
+# hailo_platform is intentionally not listed here:
+# - it is not available on PyPI
+# - on Ubuntu 24.04 / Hailo-10H it comes from the python3-h10-hailort .deb
+# - the server venv/bootstrap flow installs it manually
+#
+# The pure client/protocol package stays installable on Python >= 3.10,
+# including ROS 2 Jazzy's system Python 3.12.
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["hailo_ipc"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
