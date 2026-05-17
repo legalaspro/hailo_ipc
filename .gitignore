@@ -25,10 +25,13 @@ uv.lock
 .DS_Store
 Thumbs.db
 
-# Models (large binaries — fetch via models/README.md or symlinks)
+# Models (large binaries — fetch via models/README.md or symlinks).
+# hand_landmark_lite.hef is checked in because it's small (~1.3 MB) and
+# the hand_landmark example is the smoke test for the whole package.
 models/*.hef
 models/*.onnx
 !models/README.md
+!models/hand_landmark_lite.hef
 
 # Runtime / generated
 *.log

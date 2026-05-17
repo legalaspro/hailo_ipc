@@ -85,6 +85,8 @@ ros2 run rqt_image_view rqt_image_view /hand_landmark_client/landmarks/image
 
 ### `hand_landmark_*`
 
+![hand landmark live demo](assets/hand_detection.gif)
+
 - Single-input, four-output HEF (MediaPipe hand_landmark_lite).
 - Server preprocesses nothing — accepts the 224×224 UINT8 RGB tensor the
   HEF expects and lets the client deal with letterboxing/cropping. This

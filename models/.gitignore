@@ -1,1 +1,7 @@
 *.hef
+*.onnx
+
+# Exception: hand_landmark_lite.hef is small (~1.3 MB) and ships with the
+# repo so the hand_landmark example works out of the box without needing
+# `hailo-download-resources` or an S3 curl.
+!hand_landmark_lite.hef
